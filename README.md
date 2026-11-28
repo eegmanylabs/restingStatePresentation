@@ -34,7 +34,7 @@ The commands to open and close the eyes are presented via loudspeakers in the la
 
 With the parallel port and the serial ports, the port is set to 0 when the experiment starts; each trigger then stays on for at least 15 ms and the port is set back to 0. Cedrus devices end the trigger themselves after 15 ms.
 
-The serial port is opened at 115200 baud for `serial port (byte)` and at 9600 baud for `serial port (text)`. If your device needs another speed, change it at the top of the trigger code (see "Changing the trigger code").
+The serial port is opened at 115200 baud for `serial port (byte)` and at 9600 baud for `serial port (text)`. If your device needs another speed, please write to Yuri Pavlov.
 
 With LSL nothing is set back to 0, a marker is a single event. With some PsychoPy versions (2024 and 2025 in our tests) the recording nevertheless contains one extra marker 0 at the very end: the LSL library of these versions adds it when the experiment closes the stream. It can be ignored.
 
@@ -92,28 +92,5 @@ The experiment checks the language files and the trigger device before it starts
 | TEST MODE: NO TRIGGERS ARE SENT TO THE EEG (red, on the instruction screen) | The trigger device "no EEG (test)" was chosen. Do not record a participant like this. |
 
 No message does not prove that triggers arrive: a wrong parallel port address or an unplugged cable cannot be detected by the computer. Always look at the EEG recording.
-
-## Changing the trigger code
-
-All trigger code is in one place: routine `Instruction_resting_EEG` > code component `code_triggers` > tab "Begin Experiment". At its top are the settings (how long a trigger stays on, the speed of the serial port). Each trigger device is one short block that defines `write_port(code)`; to add another device, copy a block and change it.
-
-The routines `Start_resting_EEG` and `Trial` each have a small code component directly below their sound component. In its tab "Each Frame" it calls `send_trigger(code)` when the voice command starts, so the trigger and the sound start at the same screen refresh, and `update_trigger()`, which sets the port back to 0. Keep these code components below the sound components.
-
-## Adding a language
-
-Make a new folder in `Languages` with the same seven files as the other languages (`Instruction.xlsx` and six `.wav` files with exactly the same names). Then add the folder name to the list in the row `language` of "Experiment info" (see "Set the defaults for your lab").
-
-## What changed compared with the first version
-
-* The trigger device is chosen in the dialog box at the start; before, only the parallel port could be used. The field `LPTport` is now called `port address`.
-* The trigger codes are the same. As before, a trigger is sent when the voice command starts and the port is set back to 0 after 15 ms.
-* The language is chosen from a menu.
-* The experiment checks the language files and the trigger device at the start and explains on the screen what is wrong.
-* It runs in PsychoPy 2022.1.3 and newer. Three things that stopped the first version in some PsychoPy versions are taken care of:
-  * PsychoPy 2023.1.2 and 2023.1.3 stopped with the error `'SoundPTB' object has no attribute 'isFinished'` when a voice command had finished (an error in those two PsychoPy versions).
-  * With the standard settings of PsychoPy 2022.1, the Italian and Polish voice commands (recorded at 48 kHz) stopped the experiment. The experiment now always uses PsychoPy's "ptb" sound engine.
-  * The PsychoPy installers from 2024.2 on no longer contain the parallel port driver file; it is now in this folder.
-* The misspelled file name in the Chinese folder is corrected.
-* The compiled script `Ruhe_EEG.py` is no longer part of the package, because a compiled script only fits the PsychoPy version that wrote it.
 
 IMPORTANT NOTE: THERE IS NO WARRANTY INCLUDED ! -> GNU
