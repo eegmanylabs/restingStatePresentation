@@ -2,7 +2,7 @@
 
 Authors:
 Dr. rer. nat. Johannes Rodrigues, Dipl. Psych. Julius-Maximilians University of Würzburg. johannes.rodrigues@uni-wuerzburg.de;
-Yuri Pavlov, University of Tuebingen, pavlovug@gmail.com;
+Yuri Pavlov, University of Alabama at Birmingham, pavlovug@gmail.com;
 Nick Menger, University of Tuebingen, nickmenger@hotmail.com
 
 There are 8 trials of one minute each: four minutes of eyes-open and four minutes of eyes-closed in total. The trial order is in the files Cond1_Resting_EEG_trials.xlsx and Cond2_Resting_EEG_trials.xlsx (one of them is chosen at random for each participant).
